@@ -1,0 +1,57 @@
+{
+  "format": "reference-only",
+  "control": "0.1.94",
+  "cuda_engine": "0.1.94",
+  "model": "Qwen4-35B-A3B-Abliterated-UD-IQ4_XS",
+  "engram": "Q8_0",
+  "drafting": "dflash2",
+  "draft_weights": "Q4_0",
+  "draft_selector": "Q4_0",
+  "vision_on_demand": true,
+  "parallel": 1,
+  "request": {
+    "reasoning_effort": "high",
+    "max_tokens": 32768,
+    "seed": 315
+  },
+  "observed_thinking_budget": 24576,
+  "engine_options": {
+    "--max-context": "262144",
+    "--prefill": "3072",
+    "--kv": "q4_0",
+    "--kv-resident": "32768",
+    "--ple-io": "mmap",
+    "--spec": "7",
+    "--draft-cap": "7",
+    "--draft-conf": "0.55",
+    "--expert-cache": "auto",
+    "--pool-workers": "5",
+    "--pool-affinity": "p-cores",
+    "--prompt-cache": "6",
+    "--conversation-cache-mib": "1024",
+    "--conversation-cache-min-free-mib": "3072",
+    "--vram-reserve-mib": "512"
+  },
+  "engine_switches": [
+    "--kv-grow",
+    "--prompt-cache-spread",
+    "--vision"
+  ],
+  "observed_startup": {
+    "--vram-reserve-mib": 640,
+    "--draft-fallback": "none",
+    "--draft-tap": "block-input",
+    "--conversation-cache-min-tokens": 1024
+  },
+  "environment": {
+    "STRATA_RAM_KEEP_GIB": "4",
+    "STRATA_L3_PF": "0",
+    "STRATA_PREFILL_CPU_SHARE": "0",
+    "STRATA_ROUTE_TAIL_SKIP": "0",
+    "STRATA_PREFILL_RING": "128",
+    "STRATA_PF_SMALL": "1",
+    "STRATA_PREFILL_LAYER_MAJOR": "0",
+    "STRATA_KV_AUTO_RESIDENT": "1",
+    "STRATA_CPU_EXPERTS": "5"
+  }
+}
